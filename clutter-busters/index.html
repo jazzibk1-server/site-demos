@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Clearances | Rubbish removal with instant prices</title>
+<meta name="description" content="Rubbish and house clearance. Get an instant price online, then book by WhatsApp or phone.">
+<style>
+  :root{
+    --ink:#14213a; --ink2:#44506a; --bg:#f6f3ec; --card:#ffffff;
+    --brand:#0d6b4f; --brand-dark:#094c38; --accent:#f2b705; --line:#e2ddd0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:var(--brand);color:#fff}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+  .logo span{color:var(--accent)}
+  .call{background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap}
+  .hero{padding:44px 0 56px;display:grid;gap:28px;grid-template-columns:1.1fr .9fr;align-items:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+  .hero p{font-size:1.1rem;margin:0 0 22px;color:#dcefe7;max-width:34em}
+  .btn{display:inline-block;background:var(--accent);color:var(--ink);font-weight:800;text-decoration:none;padding:14px 22px;border-radius:10px;border:0;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);margin-left:8px}
+  .ticks{list-style:none;padding:0;margin:0;background:rgba(255,255,255,.1);border-radius:14px;padding:20px 22px}
+  .ticks li{padding:7px 0 7px 30px;position:relative;font-weight:600}
+  .ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+  section{padding:52px 0}
+  h2{font-size:1.7rem;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--ink2);margin:0 0 26px}
+  .quote{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row b{display:block}
+  .row small{color:var(--ink2)}
+  .qty{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .qty button{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:#faf8f2;font-size:1.25rem;font-weight:700;cursor:pointer;color:var(--ink)}
+  .qty button:hover{background:#efeadd}
+  .qty output{min-width:1.6em;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+  .total{position:sticky;top:16px}
+  .total .label{color:var(--ink2);font-weight:600;font-size:.95rem}
+  .price{font-size:3rem;font-weight:800;letter-spacing:-.03em;margin:2px 0 2px;font-variant-numeric:tabular-nums}
+  .note{font-size:.88rem;color:var(--ink2);margin:0 0 16px}
+  .total .btn{display:block;text-align:center;background:var(--brand);color:#fff;margin-bottom:10px}
+  .total .btn:hover{background:var(--brand-dark)}
+  .total .btn.alt{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+  .summary{font-size:.92rem;margin:0 0 14px;padding:0;list-style:none}
+  .summary li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid3 h3{margin:0 0 6px;font-size:1.08rem}
+  .grid3 p{margin:0;color:var(--ink2);font-size:.96rem}
+  .areas{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+  .areas li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem}
+  footer{background:var(--ink);color:#c9cfdc;padding:28px 0;font-size:.92rem}
+  footer b{color:#fff}
+  .owner{margin-top:16px;border:2px dashed var(--accent);background:#fffaf0}
+  .owner h3{margin:0 0 10px;font-size:1rem}
+  .owner table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .owner td{padding:4px 0}
+  .owner td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .owner label{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;padding:3px 0}
+  .owner input{width:84px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;text-align:right}
+  @media (max-width:800px){
+    .hero,.quote,.grid3{grid-template-columns:1fr}
+    .btn.ghost{margin:10px 0 0}
+    .total{position:static}
+  }
+</style>
+</head>
+<body>
+<div style="background:#14213a;color:#fff;text-align:center;padding:8px 12px;font-size:.9rem">Demo preview made for Clutter Busters Clearance. Not live. Prices shown are examples.</div>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo" id="logo"></div>
+      <a class="call" id="callTop"></a>
+    </div>
+    <div class="hero">
+      <div>
+        <h1 id="headline"></h1>
+        <p id="tagline"></p>
+        <a class="btn" href="#quote">Get an instant price</a>
+        <a class="btn ghost" id="waHero">Message us on WhatsApp</a>
+      </div>
+      <ul class="ticks" id="ticks"></ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="quote">
+  <div class="wrap">
+    <h2>Instant price</h2>
+    <p class="sub">Tap what you need taken away. Your price updates as you go.</p>
+    <div class="quote">
+      <div class="card" id="items"></div>
+      <div class="total">
+        <div class="card">
+          <div class="label">Your estimate</div>
+          <div class="price" id="price" aria-live="polite"></div>
+          <p class="note" id="note"></p>
+          <ul class="summary" id="summary"></ul>
+          <a class="btn" id="waQuote">Send this quote on WhatsApp</a>
+          <a class="btn alt" id="callQuote"></a>
+        </div>
+        <div class="card owner" id="owner" hidden>
+          <h3>Owner view (customers never see this)</h3>
+          <label>Round-trip miles <input type="number" id="oMiles" min="0" step="1"></label>
+          <label>Crew size <input type="number" id="oCrew" min="1" step="1"></label>
+          <label>Labour per person-hour <input type="number" id="oWage" min="0" step="0.5"></label>
+          <label>Vehicle cost per mile <input type="number" id="oMile" min="0" step="0.05"></label>
+          <label>Average speed (mph) <input type="number" id="oSpeed" min="1" step="1"></label>
+          <label>Overhead % of price <input type="number" id="oOver" min="0" step="1"></label>
+          <label>Target margin % <input type="number" id="oTarget" min="0" step="1"></label>
+          <table id="oTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="sub" id="servicesSub"></p>
+    <div class="grid3" id="services"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Areas we cover</h2>
+    <p class="sub">Not on the list? Message us, we probably still come out to you.</p>
+    <ul class="areas" id="areas"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<script>
+/* ============================================================
+   EVERYTHING ABOUT THE BUSINESS LIVES HERE.
+   To make a demo for a new lead, change only this block.
+   ============================================================ */
+const BIZ = {
+  name: "Clutter Busters Clearance",
+  nameAccent: "Clearance",
+  town: "Doncaster",
+  phoneDisplay: "07794 780525",
+  phoneDial: "+447794780525",
+  whatsapp: "447794780525",
+  currency: "£",
+  headline: "Clutter gone. Price up front.",
+  tagline: "House, garden and garage clearances across Doncaster. Get your price in 30 seconds, then book by WhatsApp or phone.",
+  ticks: ["Rated 5.0 from 111 Google reviews", "Local Doncaster business", "We do all the lifting and loading", "Price confirmed before we start"],
+  areas: ["Doncaster", "Bentley", "Armthorpe", "Balby", "Sprotbrough", "Edenthorpe", "Rossington", "Conisbrough"],
+  services: [
+    ["House clearance", "Single rooms to full properties."],
+    ["Garden and garage", "Green waste, sheds, and garage clear-outs."],
+    ["Bulky items", "Sofas, beds, mattresses, fridges and other large items."]
+  ],
+  minimumCharge: 60,
+  // PLACEHOLDER PRICES: the owner sets their real ones.
+  items: [
+    { label: "Single item",        hint: "chair, mattress, small appliance", price: 30,  mins: 10, material: 8 },
+    { label: "Sofa or large item", hint: "sofa, wardrobe, fridge-freezer",   price: 55,  mins: 15, material: 15 },
+    { label: "Quarter van load",   hint: "about 12 bin bags",                price: 90,  mins: 25, material: 25 },
+    { label: "Half van load",      hint: "a small room or shed",             price: 160, mins: 45, material: 50 },
+    { label: "Full van load",      hint: "a garage or a flat clearance",     price: 280, mins: 80, material: 95 }
+  ],
+  costs: { miles: 16, crew: 2, wage: 13, perMile: 0.6, speed: 25, overheadPct: 10, targetPct: 30 }
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const money = n => BIZ.currency + Math.round(n).toLocaleString("en-GB");
+const qty = BIZ.items.map(() => 0);
+
+function calc() {
+  const c = BIZ.costs;
+  let sum = 0, mins = 0, materials = 0;
+  BIZ.items.forEach((it, i) => { sum += qty[i] * it.price; mins += qty[i] * it.mins; materials += qty[i] * it.material; });
+  const any = qty.some(q => q > 0);
+  const price = any ? Math.max(sum, BIZ.minimumCharge) : 0;
+  const hours = mins / 60 + (any ? c.miles / c.speed : 0);
+  const labour = hours * c.crew * c.wage;
+  const vehicle = any ? c.miles * c.perMile : 0;
+  const overhead = price * c.overheadPct / 100;
+  const cost = labour + materials + vehicle + overhead;
+  const profit = price - cost;
+  const margin = price > 0 ? profit / price : 0;
+  return { any, sum, price, hours, labour, materials, vehicle, overhead, cost, profit, margin };
+}
+
+function quoteText() {
+  const lines = BIZ.items.map((it, i) => qty[i] ? `${qty[i]} x ${it.label}` : null).filter(Boolean);
+  const r = calc();
+  if (!r.any) return `Hi ${BIZ.name}, I'd like a price for a clearance.`;
+  return `Hi ${BIZ.name}, I got an online estimate of ${money(r.price)} for:\n- ${lines.join("\n- ")}\nCan you confirm and book me in?`;
+}
+
+function render() {
+  const r = calc();
+  $("price").textContent = r.any ? money(r.price) : BIZ.currency + "0";
+  $("note").textContent = !r.any ? "Add something to see your price."
+    : (r.sum < BIZ.minimumCharge ? `Our minimum call-out is ${money(BIZ.minimumCharge)}. ` : "") + "Estimate only. We confirm the final price before we start.";
+  $("summary").innerHTML = BIZ.items.map((it, i) => qty[i] ? `<li><span>${qty[i]} × ${it.label}</span><span>${money(qty[i] * it.price)}</span></li>` : "").join("");
+  $("waQuote").href = `https://wa.me/${BIZ.whatsapp}?text=${encodeURIComponent(quoteText())}`;
+  BIZ.items.forEach((_, i) => { $("q" + i).textContent = qty[i]; });
+  if (!$("owner").hidden) {
+    const pct = n => (n * 100).toFixed(0) + "%";
+    const ok = r.margin * 100 >= BIZ.costs.targetPct;
+    $("oTable").innerHTML = [
+      ["Price charged", money(r.price)],
+      [`Labour (${r.hours.toFixed(1)} h incl. driving)`, money(r.labour)],
+      ["Materials / disposal", money(r.materials)],
+      ["Vehicle", money(r.vehicle)],
+      ["Overhead", money(r.overhead)],
+      ["Total cost", money(r.cost)],
+      ["Profit", money(r.profit)],
+      ["Margin", r.any ? pct(r.margin) + (ok ? " ✓ on target" : " ✗ below target") : "-"]
+    ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+  }
+}
+
+function init() {
+  document.title = `${BIZ.name} | ${BIZ.town} rubbish removal with instant prices`;
+  const plain = BIZ.name.replace(BIZ.nameAccent, "").trim();
+  $("logo").innerHTML = `${plain} <span>${BIZ.nameAccent}</span>`;
+  $("headline").textContent = BIZ.headline;
+  $("tagline").textContent = BIZ.tagline;
+  $("ticks").innerHTML = BIZ.ticks.map(t => `<li>${t}</li>`).join("");
+  $("servicesSub").textContent = `Local, owner-run, based in ${BIZ.town}.`;
+  $("services").innerHTML = BIZ.services.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("areas").innerHTML = BIZ.areas.map(a => `<li>${a}</li>`).join("");
+  ["callTop", "callQuote"].forEach(id => { $(id).href = "tel:" + BIZ.phoneDial; });
+  $("callTop").textContent = "Call " + BIZ.phoneDisplay;
+  $("callQuote").textContent = "Or call " + BIZ.phoneDisplay;
+  $("waHero").href = `https://wa.me/${BIZ.whatsapp}`;
+  $("foot").innerHTML = `<b>${BIZ.name}</b> · ${BIZ.town} · <a href="tel:${BIZ.phoneDial}">${BIZ.phoneDisplay}</a><br>Online prices are estimates and are confirmed before work starts.`;
+
+  $("items").innerHTML = BIZ.items.map((it, i) => `
+    <div class="row">
+      <div><b>${it.label}</b><small>${it.hint} · ${money(it.price)} each</small></div>
+      <div class="qty">
+        <button type="button" data-i="${i}" data-d="-1" aria-label="Remove one ${it.label}">−</button>
+        <output id="q${i}">0</output>
+        <button type="button" data-i="${i}" data-d="1" aria-label="Add one ${it.label}">+</button>
+      </div>
+    </div>`).join("");
+  $("items").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const i = +b.dataset.i; qty[i] = Math.max(0, Math.min(20, qty[i] + +b.dataset.d)); render();
+  });
+
+  if (new URLSearchParams(location.search).get("owner") === "1") {
+    $("owner").hidden = false;
+    const map = { oMiles: "miles", oCrew: "crew", oWage: "wage", oMile: "perMile", oSpeed: "speed", oOver: "overheadPct", oTarget: "targetPct" };
+    Object.entries(map).forEach(([id, key]) => {
+      $(id).value = BIZ.costs[key];
+      $(id).addEventListener("input", () => { const v = parseFloat($(id).value); if (!isNaN(v) && v >= 0) { BIZ.costs[key] = key === "speed" || key === "crew" ? Math.max(1, v) : v; render(); } });
+    });
+  }
+  render();
+}
+init();
+</script>
+</body>
+</html>
