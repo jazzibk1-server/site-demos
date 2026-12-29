@@ -52,7 +52,7 @@
     ? `<a class="proof rise" style="--i:5" href="${esc(B.mapsUrl)}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> ${B.rating.toFixed(1)} on Google${B.reviews >= 5 ? ` from ${B.reviews} reviews` : ""}</a>`
     : "";
   const shots = (B.photos || []).length
-    ? `<section class="wrap shots">${B.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></figure>`).join("")}</section>` : "";
+    ? `<section class="wrap shots">${B.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></figure>`).join("")}</section><p class="wrap shots-note">Example photos. Photos of your own jobs go here.</p>` : "";
 
   document.body.innerHTML = `
   <div class="demo-strip">Demo preview made for ${esc(B.name)}. Not live. Prices shown are examples.</div>
