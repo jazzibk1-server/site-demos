@@ -27,8 +27,8 @@ Fill these into `factory/config.json`. Everything runs while they are empty, but
 
 Also decide:
 
-1. **Where to host.** Any free static host works. The built pages in `dist/` carry real business names, so
-   they are published from `dist/`, never committed to this repository.
+1. **Where to host.** GitHub Pages, from the `gh-pages` branch (Settings, Pages, Branch: `gh-pages`, folder
+   `/ (root)`). The built pages carry real business names, so they never go on `main`.
 2. **Your inbox.** Set up SPF, DKIM and DMARC on the sending domain. A new inbox starts at 10 emails a day
    and reaches about 30 a day after three to four weeks. Pass `--email-start <first sending day>` and the
    queue follows that ramp. Stop and rethink if spam complaints pass 0.3%.
@@ -113,7 +113,12 @@ Follow these steps in order. Change nothing outside this repository, spend nothi
 2. **Claims and edits.** Apply claims and owner edits. A claimed site loses the preview strip and `noindex`.
 3. **Refresh and rebuild.** Run pull (when a new Overture release exists), verify and build. Run the tests:
    `python3 -m pytest tests/` and `python3 build.py`. If anything fails, fix it or revert.
-4. **Publish.** Copy `dist/` to the host the owner chose. Check that a removed business's page is gone.
+4. **Publish.** The live site is the `gh-pages` branch of this repository, served by GitHub Pages at
+   `https://jazzibk1-server.github.io/site-demos/`. Replace it whole on every run, as one fresh commit with no
+   history, so a removed business leaves no trace: copy `dist/` (without `index.json`) and the 20 demo folders
+   into an empty folder, add an empty `.nojekyll` file and the small root `index.html`, then
+   `git init -b gh-pages`, commit, and `git push --force origin gh-pages`. Check that a removed business's page
+   is gone.
 5. **Web-check, then make the queue.** Look up the next leads due for contact on the web (name and town, then
    the phone number in quotes). Append one line per lead to `<state>/webcheck.jsonl` and run verify and build
    again, so a business that turns out to have its own site, or to be closed, is dropped before anyone is
