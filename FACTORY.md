@@ -101,9 +101,10 @@ python3 factory/outreach.py mark contacted-2027-01-04-US.json
 ## Where the state lives
 
 The state folder holds owner emails, phone numbers on the never-contact list and the contact log. This
-repository is public, so `factory/state/` is gitignored. Keep the real state in a private place, for example
-a `sites-state/` folder in the private `fairquote-kits` repository, and point every command at it with
-`export FQ_STATE_DIR=/path/to/sites-state` (or `--state`). Removal requests are promised within
+repository is public, so `factory/state/` is gitignored. The real state lives in the private repository
+`fairquote-leads` (folder `state/`), beside the verified leads, the lookup results and each day's queue. Clone it
+next to this one and point every command at it with `export FQ_STATE_DIR=/path/to/fairquote-leads/state` (or
+`--state`). Its README says which file goes back where. After each run, copy the new leads and queue there and commit. Removal requests are promised within
 `removal_days` (7 in `factory/config.json`): run the routine at least that often.
 
 ## Weekly routine (for an automated session)
