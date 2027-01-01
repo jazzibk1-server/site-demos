@@ -63,7 +63,9 @@ US examples come from the FairQuote kits where that trade exists. UK examples ar
 
 **4 build.** Writes one small page per lead into `dist/` (about 3 KB each), plus the shared files, the claim,
 edit and remove pages, `dist/config.json` and `dist/lookup/`. All leads build in under 10 seconds. `dist/` mirrors
-each run, so a suppressed or filtered business loses its page at the next build.
+each run, so a suppressed or filtered business loses its page at the next build. The default build also adds one invented sample site per
+trade and country (`sample-lawn` and so on), which the product page at the site root shows. `--no-samples` leaves
+them out.
 
 **5 owner flow.** Owners act on `claim/`, `edit/` and `remove/`. A request reaches you by `request_endpoint` if
 set, else a prefilled email, else a code the owner sends back. `apply_requests.py` applies them to the state

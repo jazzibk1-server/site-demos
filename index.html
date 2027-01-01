@@ -2,17 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FairQuote Sites</title>
-<style>body{margin:0;font:18px/1.55 system-ui,sans-serif;color:#1d2125;background:#f4f1ea}main{max-width:640px;margin:0 auto;padding:56px 22px}h1{font-size:34px;line-height:1.1;margin:0 0 14px}p{margin:0 0 14px}</style>
+<title>FairQuote Sites | A website that prices the job for your customer</title>
+<meta name="description" content="A simple website for lawn care, cleaning, detailing, painting and 15 more trades. Customers build their own price and send it to your phone. $19 a month.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FairQuote Sites: a website that prices the job for your customer">
+<meta property="og:description" content="For one-person and two-person service businesses. Customers build their own price and send it to your phone. $19 a month.">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url("assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Instrument";src:url("assets/fonts/instrument.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#0e1a2b;--soft:#4a5568;--paper:#f2f4f1;--brand:#1546d8;--deep:#0c2f9c;--signal:#ffd21f;--line:#d6dbd4}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.55 "Instrument",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:"Bricolage",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{background:var(--brand);color:#fff;padding:26px 0 0}
+.brand{font-family:"Bricolage";font-weight:800;font-size:21px;display:flex;align-items:center;gap:9px}
+.brand i{width:14px;height:14px;border-radius:4px;background:var(--signal);display:inline-block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:end;margin-top:44px}
+.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:800}
+.hero p{font-size:20px;max-width:34ch;margin:20px 0 0;color:#e3e9ff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 56px}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:15px 22px;border-radius:12px;background:var(--signal);color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn:focus-visible,.chips button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.price{font-family:"Bricolage";font-weight:800;font-size:22px}
+.price small{font:600 15px "Instrument",sans-serif;opacity:.85;display:block}
+.phone{border:9px solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;background:#fff;height:520px}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.stripe{height:12px;background:repeating-linear-gradient(135deg,var(--signal) 0 18px,var(--ink) 18px 36px)}
+section{padding:60px 0}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;margin-bottom:10px}
+.lede{color:var(--soft);max-width:60ch;margin:0 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:600 16px "Instrument",sans-serif;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.open{display:inline-block;margin-top:18px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0;color:var(--soft);font-size:16.5px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;background:var(--ink);color:#fff;border-radius:14px;padding:22px}
+.steps li::before{content:counter(s);font:800 40px "Bricolage",sans-serif;color:var(--signal);display:block;line-height:1;margin-bottom:10px}
+.steps b{display:block;font-family:"Bricolage";font-size:20px;margin-bottom:6px}
+.steps span{color:#c8d0dc;font-size:16.5px}
+.note{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:26px;box-shadow:6px 6px 0 var(--ink)}
+.note h2{font-size:28px}
+.note p{margin:10px 0 0;max-width:66ch}
+footer{padding:30px 0 60px;color:var(--soft);font-size:15px}
+@media (max-width:880px){.grid{grid-template-columns:1fr;gap:10px}.phone{max-width:380px;margin:0 auto;height:480px}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.cta{margin-bottom:36px}}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<main>
-<h1>FairQuote Sites</h1>
-<p>We build simple websites with an instant price calculator for small service businesses that do not have a website.</p>
-<p>The pages here are previews. They are not live business websites, search engines are told to ignore them, and the prices shown are examples.</p>
-<p>If a preview was made for your business, the links at the top of that page let you claim it or remove it in one click. Removing it also means we never contact you again.</p>
-</main>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i></i>FairQuote Sites</div>
+    <div class="grid">
+      <div>
+        <h1>A website that prices the job for your customer.</h1>
+        <p>For one-person and two-person service businesses. Customers build their own price and send it to your phone.</p>
+        <div class="cta">
+          <a class="btn" id="buy" href="#samples">See a sample site</a>
+          <div class="price">$19 a month<small id="planNote">Cancel any time. The plan opens soon.</small></div>
+        </div>
+      </div>
+      <div class="phone"><iframe id="frame" title="Sample website" src="us/oh/dayton/sample-lawn/index.html" loading="lazy"></iframe></div>
+    </div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<section id="samples"><div class="wrap">
+  <h2>Pick your trade</h2>
+  <p class="lede">These sample businesses are invented. Tap a trade to see its site in the phone above, then tap plus on a few items and watch the price build.</p>
+  <div class="chips" id="chips" role="group" aria-label="Trade"></div>
+  <a class="open" id="openLink" href="us/oh/dayton/sample-lawn/">Open this sample on its own page</a>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>What you get</h2>
+  <p class="lede">One page, built for a phone, that does the part of the job you repeat all day: giving a price.</p>
+  <div class="cards">
+    <div class="card"><h3>Your own prices</h3><p>You set each price, your minimum charge and the areas you cover. Change them any time.</p></div>
+    <div class="card"><h3>Quotes to your phone</h3><p>A customer builds a price and sends it to you as a message, ready to book.</p></div>
+    <div class="card"><h3>Found on Google</h3><p>Your site carries your business name, town and phone number, so customers can find it.</p></div>
+    <div class="card"><h3>Nothing to learn</h3><p>No builder, no login, no design work. We set it up and you tell us the prices.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>We build it</b><span>Your name, town, phone number and trade go on a finished page.</span></li>
+    <li><b>You set the prices</b><span>Type your own numbers into a simple form and see the page change at once.</span></li>
+    <li><b>Customers price their own job</b><span>They tap what they need and send you the quote. You confirm and turn up.</span></li>
+  </ol>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="note">
+    <h2>Did you get a message from us?</h2>
+    <p>We made a preview site for your business from its public listing: the name, town and phone number. You did not ask for it, and you owe us nothing.</p>
+    <p>The preview is not live. Search engines are told to ignore it, and its prices are examples. The links at the top of your preview let you claim it or remove it in one click. If you remove it, we never contact you again.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">FairQuote Sites is made by <a href="https://jazzibk1-server.github.io/fairquote/">FairQuote</a>, who make pricing kits and calculators for service trades.</div></footer>
+
+<script>
+(function(){
+  var trades=[["lawn","Lawn care"],["clean","Home cleaning"],["detail","Car detailing"],["paint","Painting"],["wash","Pressure washing"],["clear","Junk removal"],["tree","Tree work"],["windows","Window cleaning"],["gutter","Gutters"],["handyman","Handyman"],["carpet","Carpet cleaning"],["pool","Pool care"],["dogwalk","Dog walking"],["pest","Pest control"],["move","Moving"],["chimney","Chimney sweep"],["snow","Snow clearing"],["petwaste","Pet waste"],["lights","Holiday lights"]];
+  var chips=document.getElementById("chips"),frame=document.getElementById("frame"),link=document.getElementById("openLink");
+  trades.forEach(function(t,i){
+    var b=document.createElement("button");b.type="button";b.textContent=t[1];b.setAttribute("aria-pressed",String(i===0));
+    b.addEventListener("click",function(){
+      var p="us/oh/dayton/sample-"+t[0]+"/";
+      frame.src=p+"index.html";link.href=p;
+      Array.prototype.forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",String(c===b))});
+      if(window.innerWidth<=880)frame.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    chips.appendChild(b);
+  });
+  fetch("config.json").then(function(r){return r.json()}).then(function(c){
+    var price=c.price_month_usd||19;
+    if(c.checkout_url&&/^https:\/\//.test(c.checkout_url)){
+      var buy=document.getElementById("buy");buy.href=c.checkout_url;buy.textContent="Get your site";
+      document.getElementById("planNote").textContent="Cancel any time.";
+      var s=document.createElement("a");s.className="btn ghost";s.href="#samples";s.textContent="See a sample site";buy.after(s);
+    }
+    document.querySelector(".price").firstChild.nodeValue="$"+price+" a month";
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

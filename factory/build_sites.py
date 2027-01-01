@@ -492,6 +492,8 @@ def main(argv=None):
     ap.add_argument("--only-grade", choices=["A", "B"], help="build only leads of this grade")
     ap.add_argument("--country", choices=["US", "UK"], help="build only this country")
     ap.add_argument("--limit", type=int, help="stop after building this many sites")
+    ap.add_argument("--no-samples", action="store_true",
+                    help="leave out the invented sample sites (they are added only to the default leads file)")
     ap.add_argument("--make-samples", metavar="FILE",
                     help="write one invented lead per family and country to FILE, then exit")
     a = ap.parse_args(argv)
@@ -505,6 +507,21 @@ def main(argv=None):
     if not os.path.exists(a.leads):
         print("No leads file at %s. Run stage 2 first, or pass --leads." % a.leads, file=sys.stderr)
         return 2
+    default_leads = ap.get_default("leads")
+    if os.path.abspath(a.leads) == os.path.abspath(default_leads) and not a.no_samples:
+        # The live build also carries one invented sample site per trade and country, for the product page.
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8") as tmp:
+            with open(a.leads, encoding="utf-8") as f:
+                for line in f:
+                    tmp.write(line if line.endswith("\n") else line + "\n")
+            for r in sample_leads():
+                tmp.write(json.dumps(r, ensure_ascii=False) + "\n")
+        try:
+            build(tmp.name, a.out, a.state, a.config, a.only_grade, a.country, a.limit)
+        finally:
+            os.unlink(tmp.name)
+        return 0
     build(a.leads, a.out, a.state, a.config, a.only_grade, a.country, a.limit)
     return 0
 
