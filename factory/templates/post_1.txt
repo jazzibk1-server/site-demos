@@ -1,0 +1,13 @@
+To the owner of {name}, {locality}
+
+I built you a website. You did not ask me to.
+
+It has your name, your phone number and an instant quote calculator. The prices on it are examples, not yours.
+
+See it free: {preview_url}
+
+Keep it for {price} a month and set your own prices. Or use the remove link on the page: one click, it is gone, and I will never contact you again.
+
+{who}
+{contact_email}
+{postal_address}

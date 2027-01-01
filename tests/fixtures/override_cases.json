@@ -1,0 +1,886 @@
+[
+ {
+  "name": "empty object",
+  "in": {},
+  "items": null,
+  "ok": true,
+  "out": {}
+ },
+ {
+  "name": "one price",
+  "in": {
+   "items": [
+    {
+     "price": 35
+    }
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "items": [
+    {
+     "price": 35
+    }
+   ]
+  }
+ },
+ {
+  "name": "price with pennies",
+  "in": {
+   "items": [
+    {
+     "price": 35.5
+    }
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "items": [
+    {
+     "price": 35.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "whole float becomes whole number",
+  "in": {
+   "items": [
+    {
+     "price": 40.0
+    }
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "items": [
+    {
+     "price": 40
+    }
+   ]
+  }
+ },
+ {
+  "name": "two decimals",
+  "in": {
+   "minimumCharge": 59.99
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "minimumCharge": 59.99
+  }
+ },
+ {
+  "name": "zero is a price",
+  "in": {
+   "minimumCharge": 0
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "minimumCharge": 0
+  }
+ },
+ {
+  "name": "top of range",
+  "in": {
+   "minimumCharge": 100000
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "minimumCharge": 100000
+  }
+ },
+ {
+  "name": "null and empty rows are unchanged rows",
+  "in": {
+   "items": [
+    null,
+    {},
+    {
+     "label": "Shed clear-out",
+     "price": 120
+    }
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "items": [
+    {},
+    {},
+    {
+     "label": "Shed clear-out",
+     "price": 120
+    }
+   ]
+  }
+ },
+ {
+  "name": "trailing unchanged rows are dropped",
+  "in": {
+   "items": [
+    {
+     "price": 10
+    },
+    {},
+    null
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "items": [
+    {
+     "price": 10
+    }
+   ]
+  }
+ },
+ {
+  "name": "only unchanged rows means no items key",
+  "in": {
+   "items": [
+    {},
+    null
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {}
+ },
+ {
+  "name": "spaces are tidied",
+  "in": {
+   "lede": "  Fast,   friendly\tclearances\n in Hull.  "
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "lede": "Fast, friendly clearances in Hull."
+  }
+ },
+ {
+  "name": "ampersand and quotes are plain text",
+  "in": {
+   "headline": [
+    "Smith & Sons",
+    "\"Done right\""
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "headline": [
+    "Smith & Sons",
+    "\"Done right\""
+   ]
+  }
+ },
+ {
+  "name": "non-English letters",
+  "in": {
+   "areas": [
+    "Ynys M\u00f4n",
+    "Caf\u00e9 Quarter"
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "areas": [
+    "Ynys M\u00f4n",
+    "Caf\u00e9 Quarter"
+   ]
+  }
+ },
+ {
+  "name": "accent written two ways becomes one",
+  "in": {
+   "areas": [
+    "Cafe\u0301"
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "areas": [
+    "Caf\u00e9"
+   ]
+  }
+ },
+ {
+  "name": "hours and email may be cleared",
+  "in": {
+   "hours": "",
+   "email": ""
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "hours": "",
+   "email": ""
+  }
+ },
+ {
+  "name": "hours and email",
+  "in": {
+   "hours": "Mon to Sat, 8am to 6pm",
+   "email": "owner@example.com"
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "hours": "Mon to Sat, 8am to 6pm",
+   "email": "owner@example.com"
+  }
+ },
+ {
+  "name": "everything at once",
+  "in": {
+   "email": "a.b+c@mail.example.co.uk",
+   "hours": "By appointment",
+   "lede": "We clear it.",
+   "headline": [
+    "One",
+    "Two",
+    "Three"
+   ],
+   "areas": [
+    "Hull"
+   ],
+   "minimumCharge": 70,
+   "items": [
+    {
+     "label": "Single item",
+     "price": 32
+    }
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "items": [
+    {
+     "label": "Single item",
+     "price": 32
+    }
+   ],
+   "minimumCharge": 70,
+   "areas": [
+    "Hull"
+   ],
+   "headline": [
+    "One",
+    "Two",
+    "Three"
+   ],
+   "lede": "We clear it.",
+   "hours": "By appointment",
+   "email": "a.b+c@mail.example.co.uk"
+  }
+ },
+ {
+  "name": "label at the limit",
+  "in": {
+   "items": [
+    {
+     "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ]
+  },
+  "items": null,
+  "ok": true,
+  "out": {
+   "items": [
+    {
+     "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ]
+  }
+ },
+ {
+  "name": "items within the site's count",
+  "in": {
+   "items": [
+    {},
+    {
+     "price": 5
+    }
+   ]
+  },
+  "items": 2,
+  "ok": true,
+  "out": {
+   "items": [
+    {},
+    {
+     "price": 5
+    }
+   ]
+  }
+ },
+ {
+  "name": "not an object",
+  "in": [],
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "overrides"
+ },
+ {
+  "name": "null",
+  "in": null,
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "overrides"
+ },
+ {
+  "name": "unknown key",
+  "in": {
+   "phone": "+15555550100"
+  },
+  "items": null,
+  "ok": false,
+  "code": "unknown_key",
+  "field": "phone"
+ },
+ {
+  "name": "cannot change the name",
+  "in": {
+   "name": "Other Co"
+  },
+  "items": null,
+  "ok": false,
+  "code": "unknown_key",
+  "field": "name"
+ },
+ {
+  "name": "unknown key in item",
+  "in": {
+   "items": [
+    {
+     "price": 5,
+     "mins": 1
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "unknown_key",
+  "field": "items[0].mins"
+ },
+ {
+  "name": "items not a list",
+  "in": {
+   "items": {
+    "0": {
+     "price": 5
+    }
+   }
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "items"
+ },
+ {
+  "name": "item not an object",
+  "in": {
+   "items": [
+    5
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "items[0]"
+ },
+ {
+  "name": "too many items",
+  "in": {
+   "items": [
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    },
+    {
+     "price": 1
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "count",
+  "field": "items"
+ },
+ {
+  "name": "more items than the site has",
+  "in": {
+   "items": [
+    {},
+    {},
+    {
+     "price": 5
+    }
+   ]
+  },
+  "items": 2,
+  "ok": false,
+  "code": "count",
+  "field": "items"
+ },
+ {
+  "name": "price as text",
+  "in": {
+   "items": [
+    {
+     "price": "35"
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "items[0].price"
+ },
+ {
+  "name": "price true",
+  "in": {
+   "items": [
+    {
+     "price": true
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "items[0].price"
+ },
+ {
+  "name": "price null",
+  "in": {
+   "minimumCharge": null
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "minimumCharge"
+ },
+ {
+  "name": "negative price",
+  "in": {
+   "items": [
+    {},
+    {
+     "price": -1
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "range",
+  "field": "items[1].price"
+ },
+ {
+  "name": "price too big",
+  "in": {
+   "minimumCharge": 100000.01
+  },
+  "items": null,
+  "ok": false,
+  "code": "range",
+  "field": "minimumCharge"
+ },
+ {
+  "name": "three decimals",
+  "in": {
+   "minimumCharge": 12.345
+  },
+  "items": null,
+  "ok": false,
+  "code": "decimals",
+  "field": "minimumCharge"
+ },
+ {
+  "name": "html in label",
+  "in": {
+   "items": [
+    {
+     "label": "<b>Sofa</b>"
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "html",
+  "field": "items[0].label"
+ },
+ {
+  "name": "script in lede",
+  "in": {
+   "lede": "Hi <script>alert(1)</script>"
+  },
+  "items": null,
+  "ok": false,
+  "code": "html",
+  "field": "lede"
+ },
+ {
+  "name": "lone angle bracket",
+  "in": {
+   "hours": "8 > 6"
+  },
+  "items": null,
+  "ok": false,
+  "code": "html",
+  "field": "hours"
+ },
+ {
+  "name": "link in lede",
+  "in": {
+   "lede": "See https://example.com for more"
+  },
+  "items": null,
+  "ok": false,
+  "code": "link",
+  "field": "lede"
+ },
+ {
+  "name": "www link",
+  "in": {
+   "headline": [
+    "Visit WWW.example.com"
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "link",
+  "field": "headline[0]"
+ },
+ {
+  "name": "empty label",
+  "in": {
+   "items": [
+    {
+     "label": "   "
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "empty",
+  "field": "items[0].label"
+ },
+ {
+  "name": "empty lede",
+  "in": {
+   "lede": ""
+  },
+  "items": null,
+  "ok": false,
+  "code": "empty",
+  "field": "lede"
+ },
+ {
+  "name": "label too long",
+  "in": {
+   "items": [
+    {
+     "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "long",
+  "field": "items[0].label"
+ },
+ {
+  "name": "lede too long",
+  "in": {
+   "lede": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  "items": null,
+  "ok": false,
+  "code": "long",
+  "field": "lede"
+ },
+ {
+  "name": "headline line too long",
+  "in": {
+   "headline": [
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "long",
+  "field": "headline[0]"
+ },
+ {
+  "name": "area too long",
+  "in": {
+   "areas": [
+    "Hull",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "long",
+  "field": "areas[1]"
+ },
+ {
+  "name": "hours too long",
+  "in": {
+   "hours": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+  },
+  "items": null,
+  "ok": false,
+  "code": "long",
+  "field": "hours"
+ },
+ {
+  "name": "no areas",
+  "in": {
+   "areas": []
+  },
+  "items": null,
+  "ok": false,
+  "code": "count",
+  "field": "areas"
+ },
+ {
+  "name": "eleven areas",
+  "in": {
+   "areas": [
+    "Area 0",
+    "Area 1",
+    "Area 2",
+    "Area 3",
+    "Area 4",
+    "Area 5",
+    "Area 6",
+    "Area 7",
+    "Area 8",
+    "Area 9",
+    "Area 10"
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "count",
+  "field": "areas"
+ },
+ {
+  "name": "areas as text",
+  "in": {
+   "areas": "Hull"
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "areas"
+ },
+ {
+  "name": "area not text",
+  "in": {
+   "areas": [
+    7
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "areas[0]"
+ },
+ {
+  "name": "four headline lines",
+  "in": {
+   "headline": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "count",
+  "field": "headline"
+ },
+ {
+  "name": "empty headline line",
+  "in": {
+   "headline": [
+    "a",
+    ""
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "empty",
+  "field": "headline[1]"
+ },
+ {
+  "name": "control character",
+  "in": {
+   "lede": "Hello\u0007there"
+  },
+  "items": null,
+  "ok": false,
+  "code": "chars",
+  "field": "lede"
+ },
+ {
+  "name": "text direction trick",
+  "in": {
+   "lede": "Hello \u202eevil"
+  },
+  "items": null,
+  "ok": false,
+  "code": "chars",
+  "field": "lede"
+ },
+ {
+  "name": "zero byte",
+  "in": {
+   "hours": "a\u0000b"
+  },
+  "items": null,
+  "ok": false,
+  "code": "chars",
+  "field": "hours"
+ },
+ {
+  "name": "bad email",
+  "in": {
+   "email": "not an email"
+  },
+  "items": null,
+  "ok": false,
+  "code": "email",
+  "field": "email"
+ },
+ {
+  "name": "email with no dot",
+  "in": {
+   "email": "owner@localhost"
+  },
+  "items": null,
+  "ok": false,
+  "code": "email",
+  "field": "email"
+ },
+ {
+  "name": "email with html",
+  "in": {
+   "email": "a@b.example<script>"
+  },
+  "items": null,
+  "ok": false,
+  "code": "html",
+  "field": "email"
+ },
+ {
+  "name": "email not text",
+  "in": {
+   "email": 5
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "email"
+ },
+ {
+  "name": "lede not text",
+  "in": {
+   "lede": [
+    "a"
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "type",
+  "field": "lede"
+ },
+ {
+  "name": "first error in key order wins",
+  "in": {
+   "lede": "<i>",
+   "items": [
+    {
+     "price": -5
+    }
+   ]
+  },
+  "items": null,
+  "ok": false,
+  "code": "range",
+  "field": "items[0].price"
+ }
+]

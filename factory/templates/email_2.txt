@@ -1,0 +1,14 @@
+Subject: {name}: a quote page you can keep or delete
+
+Hello,
+
+This is {who}. Without being asked, I made {name} a one-page website. A customer picks a job, sees a price at once, then calls you.
+
+{preview_url}
+
+It is free to look at. The prices are my examples, not yours. Keeping it, with your own prices, is {price} a month.
+
+One click deletes it, and you will never hear from me again:
+{remove_url}
+
+Advertisement from {brand}, {postal_address}. Reply to {contact_email}.

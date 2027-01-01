@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture site</title>
+</head>
+<body>
+<script>
+// Test stand-in for a built preview site: the page shape build_sites.py writes, with invented data.
+window.BIZ = __BIZ__;
+</script>
+<script>
+// Test stand-in for assets/site.js: applies BIZ.overrides and the #o= hash the way the contract describes,
+// so tests/flow.spec.js can see the edit preview change without depending on the real site code.
+(function () {
+  var B = window.BIZ;
+  function apply(o) {
+    if (!o || typeof o !== "object") return;
+    (o.items || []).forEach(function (row, i) {
+      if (!row || !B.items[i]) return;
+      if ("label" in row) B.items[i].label = row.label;
+      if ("price" in row) B.items[i].price = row.price;
+    });
+    ["minimumCharge", "areas", "headline", "lede", "hours", "email"].forEach(function (k) { if (k in o) B[k] = o[k]; });
+  }
+  apply(B.overrides);
+  var m = /^#o=([A-Za-z0-9_-]+)$/.exec(location.hash);
+  if (m) { try { apply(JSON.parse(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")))); } catch (e) { /* bad hash: ignore */ } }
+  function add(tag, id, text) { var n = document.createElement(tag); n.id = id; n.textContent = text; document.body.appendChild(n); return n; }
+  var removed = null;
+  try { removed = localStorage.getItem("fq:removed:" + B.id); } catch (e) { removed = null; }
+  if (!B.claimed) add("p", "strip", removed ? "Removal requested. This page comes down at the next update." : "Preview made for " + B.name + ". Not live yet. Prices are examples.");
+  add("h1", "headline", B.headline.join(" "));
+  add("p", "lede", B.lede);
+  B.items.forEach(function (it, i) { add("p", "item" + i, it.label + ": " + B.currency + it.price); });
+  add("p", "min", "Minimum " + B.currency + B.minimumCharge);
+  add("p", "areas", B.areas.join(", "));
+  add("p", "hours", B.hours || "");
+})();
+</script>
+</body>
+</html>

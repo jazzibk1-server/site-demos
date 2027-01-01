@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set your prices | FairQuote Sites</title>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/owner.css">
+</head>
+<body data-page="edit">
+<header class="bar"><div class="wrap bar-in">
+  <span class="mark" data-brand>FairQuote Sites</span>
+  <span class="bar-note">Quote websites for local trades</span>
+</div></header>
+
+<noscript><div class="wrap page"><p class="card">The price editor needs JavaScript. Nothing on your page changes unless you send us a change.</p></div></noscript>
+
+<p class="wrap state" id="loading">Loading your page…</p>
+
+<main class="wrap page narrow" id="missing" hidden>
+  <div class="card">
+    <h1 class="h-small">We can't show this page</h1>
+    <p id="missingWhy"></p>
+    <p id="missingHelp" hidden>If a page about your business is still showing and you want it gone, email <a href="#"></a> and we will remove it.</p>
+    <button type="button" class="btn line" id="retry" hidden>Try again</button>
+  </div>
+</main>
+
+<main class="wrap page narrow" id="broken" hidden>
+  <div class="card">
+    <h1 class="h-small">We couldn't load your page's details</h1>
+    <p>Nothing has been changed. Please try again in a moment.</p>
+    <p><a class="link-strong" data-link="claim" href="#">Back to the claim page</a></p>
+  </div>
+</main>
+
+<div id="found" hidden>
+<main class="wrap page editor">
+  <div class="col-form">
+    <p class="eyebrow dark">Price editor for</p>
+    <h1 data-name></h1>
+    <p class="where dark" data-where></p>
+    <p class="lead">Change anything below and see your page with it. Nothing is sent to us until you press Save.</p>
+    <p class="card note" id="noteUnclaimed" hidden>This is free, and you don't have to claim anything to try it. Your changes go on the public page once the site is claimed. Until then it keeps our example prices.</p>
+    <p class="card note" id="noteClaimed" hidden>This site is claimed. Saved changes go on your page at our next update, within <span data-update-days>7 days</span>.</p>
+    <p class="card note" id="draftNote" hidden>We kept the changes you made on this device<span id="draftWhen"></span>. They have not been sent yet.</p>
+    <p class="fine" id="sentNote" hidden>You last sent changes on <span id="sentWhen"></span>.</p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Your prices</legend>
+        <p class="hint">What you charge for each job. Rename a job if we guessed it wrong.</p>
+        <div id="items"></div>
+        <div class="field" id="minimumChargeBox">
+          <label class="lab" for="minimumCharge">Minimum charge</label>
+          <span class="money-box"><span class="cur" data-currency></span><input type="text" id="minimumCharge" inputmode="decimal" maxlength="9" autocomplete="off"></span>
+          <p class="hint">The least you will turn out for. Use 0 if you have none.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Where you work</legend>
+        <div class="field" id="areasBox">
+          <label class="lab" for="areas">Areas you cover</label>
+          <textarea id="areas" rows="6" maxlength="600" autocomplete="off"></textarea>
+          <p class="hint">One per line, up to 10. Put your own town first.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your words</legend>
+        <div class="field" id="headlineBox">
+          <label class="lab" for="headline0">Headline</label>
+          <input type="text" id="headline0" maxlength="80" autocomplete="off">
+          <input type="text" id="headline1" maxlength="80" autocomplete="off" aria-label="Headline, second line">
+          <input type="text" id="headline2" maxlength="80" autocomplete="off" aria-label="Headline, third line (optional)">
+          <p class="hint">The big words at the top. One short line per box. Leave a box empty to drop that line.</p>
+        </div>
+        <div class="field" id="ledeBox">
+          <label class="lab" for="lede">Introduction</label>
+          <textarea id="lede" rows="4" maxlength="320" autocomplete="off"></textarea>
+          <p class="hint">One or two sentences under the headline.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hours and email</legend>
+        <div class="field" id="hoursBox">
+          <label class="lab" for="hours">Opening hours</label>
+          <input type="text" id="hours" maxlength="100" autocomplete="off" placeholder="Mon to Sat, 8am to 6pm">
+          <p class="hint">Optional.</p>
+        </div>
+        <div class="field" id="emailBox">
+          <label class="lab" for="email">Email shown on your page</label>
+          <input type="email" id="email" maxlength="140" autocomplete="off" inputmode="email">
+          <p class="hint">Optional. Customers will see it, so leave it empty if you'd rather they phone.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>So we can reply</legend>
+        <div class="field" id="replyToBox">
+          <label class="lab" for="replyTo">Your own email</label>
+          <input type="email" id="replyTo" maxlength="140" autocomplete="email" inputmode="email">
+          <p class="hint">Optional and never shown on your page. If you have claimed the site, use the email you paid with so we know the change is from you.</p>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="card send" id="sendPanel" hidden aria-live="polite">
+      <h2 id="sendTitle" tabindex="-1">Send your changes to us</h2>
+      <p id="sending" hidden>Sending…</p>
+      <p id="sentOk" hidden><b>Sent.</b> We have your changes. There is nothing else you need to do.</p>
+      <p class="note" id="sendFailed" hidden>We could not send your changes automatically. They are safe on this device; please send them yourself below.</p>
+      <p id="byLink" hidden>Your changes are packed into the short code below. Tap a button and a message to us opens with the code in it. <b>Press Send</b> and you are done.</p>
+      <p id="byCode" hidden>We can't receive changes from this page yet. Your changes are safe on this device. To send them, <b>copy the code and reply to the message you got from us.</b></p>
+      <div class="actions">
+        <a class="btn" id="sendEmail" href="#" hidden>Send by email</a>
+        <a class="btn line" id="sendWhatsapp" href="#" rel="noopener" hidden>Send on WhatsApp</a>
+      </div>
+      <div id="codeWrap" hidden>
+        <label class="lab" for="code">Your change code</label>
+        <textarea class="code" id="code" rows="4" readonly spellcheck="false"></textarea>
+        <button type="button" class="btn line small" id="copy">Copy the code</button>
+        <span class="fine" id="copyNote" role="status"></span>
+      </div>
+      <p class="fine" id="afterUnclaimed" hidden>We keep your prices ready. They go on the public page when the site is claimed, and only if the change came from the person who claimed it. <a data-link="claim" href="#">See what claiming is</a>.</p>
+      <p class="fine" id="afterClaimed" hidden>We apply changes at our next update, within <span data-update-days>7 days</span>, and only when they come from the email that claimed the site.</p>
+    </section>
+
+    <p class="foot-links"><button type="button" class="link-btn" id="undo">Undo all my changes</button> · <a data-link="claim" href="#">What is this?</a> · <a data-link="remove" href="#">Remove this page</a></p>
+  </div>
+
+  <aside class="col-preview" aria-label="Preview of your page">
+    <p class="lab">Your page with these changes</p>
+    <iframe id="frame" title="Preview of your page" loading="lazy"></iframe>
+  </aside>
+</main>
+
+<div class="dock" id="dock">
+  <div class="wrap dock-in">
+    <p id="status" role="status">Loading…</p>
+    <div class="dock-btns">
+      <a class="btn line small" data-link="mypage" id="previewLink" href="#" target="_blank" rel="noopener">See my page</a>
+      <button type="button" class="btn small" id="save" disabled>Save</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer class="with-dock"><div class="wrap">
+  <p>Made by <span data-brand>FairQuote Sites</span>. The business shown did not ask for this preview and has no connection with us unless it claims the site.</p>
+  <p id="footContact" hidden></p>
+  <p id="footAddress" hidden></p>
+</div></footer>
+<script src="../assets/owner.js"></script>
+</body>
+</html>

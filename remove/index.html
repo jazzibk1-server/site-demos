@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove this page | FairQuote Sites</title>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/owner.css">
+</head>
+<body data-page="remove">
+<header class="bar"><div class="wrap bar-in">
+  <span class="mark" data-brand>FairQuote Sites</span>
+  <span class="bar-note">Quote websites for local trades</span>
+</div></header>
+
+<noscript><div class="wrap page"><p class="card">This button needs JavaScript. You can also reply to the message we sent you with the word REMOVE and your business name, and the page will be taken down.</p></div></noscript>
+
+<p class="wrap state" id="loading">Finding your page…</p>
+
+<main class="wrap page narrow" id="missing" hidden>
+  <div class="card">
+    <h1 class="h-small">We can't show this page</h1>
+    <p id="missingWhy"></p>
+    <p id="missingHelp" hidden>If a page about your business is still showing and you want it gone, email <a href="#"></a> and we will remove it.</p>
+    <button type="button" class="btn line" id="retry" hidden>Try again</button>
+  </div>
+</main>
+
+<main class="wrap page narrow" id="found" hidden>
+  <section class="card" id="ask">
+    <p class="eyebrow dark">The preview page for</p>
+    <h1 data-name></h1>
+    <p class="where dark" data-where></p>
+    <p class="note" id="earlier" hidden>You pressed this button on this device<span id="earlierWhen"></span>. If your request was sent, there is nothing else to do.</p>
+    <p>One button. No questions, no account, no reason needed.</p>
+    <button type="button" class="btn ink big-btn" id="go">Remove this page</button>
+  </section>
+
+  <section class="card" id="done" hidden aria-live="polite">
+    <h1 class="h-small" id="doneTitle" tabindex="-1">Removal requested</h1>
+    <p class="note" id="sendFailed" hidden>We could not send your request automatically, so please send it yourself below. It takes a moment.</p>
+    <p id="doneSent" hidden>We have your request. There is nothing else you need to do.</p>
+    <p id="doneEmail" hidden>An email to us is ready, already written. If your email app did not open by itself, tap the button below. <b>Press Send</b> and you are done. You don't need to add anything.</p>
+    <p id="doneWhatsapp" hidden>Tap the button below. A WhatsApp message to us opens, already written. <b>Press Send</b> and you are done.</p>
+    <p id="doneCode" hidden>We can't receive requests from this page yet. <b>Reply to the message or letter you got from us</b> with the code below, or just the word REMOVE and your business name. Either is enough.</p>
+    <div class="actions">
+      <a class="btn" id="altEmail" href="#" hidden>Open the email</a>
+      <a class="btn line" id="altWhatsapp" href="#" rel="noopener" hidden>Send on WhatsApp</a>
+    </div>
+    <div id="codeWrap" hidden>
+      <label class="lab" for="code">Your removal code</label>
+      <textarea class="code" id="code" rows="3" readonly spellcheck="false"></textarea>
+      <button type="button" class="btn line small" id="copy">Copy the code</button>
+      <span class="fine" id="copyNote" role="status"></span>
+    </div>
+  </section>
+
+  <section class="plain-list" aria-labelledby="nextTitle">
+    <h2 id="nextTitle">What happens next</h2>
+    <ol class="steps">
+      <li><b>The page comes down</b> at our next update, within <span data-removal-days>2 days</span> at the most.</li>
+      <li><b>Your phone number goes on our do-not-contact list,</b> so we never approach this business again.</li>
+      <li><b>We delete anything you typed</b> into the price editor. We keep only the listing reference and phone number on that list, so we don't build you another page by mistake.</li>
+    </ol>
+    <p class="fine">This device will show "Removal requested" on the preview until the page is gone. Not sure yet? <a data-link="preview" href="#">Look at the preview</a> or <a data-link="claim" href="#">read what it is</a>.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Made by <span data-brand>FairQuote Sites</span>. The business shown did not ask for this preview and has no connection with us unless it claims the site.</p>
+  <p id="footContact" hidden></p>
+  <p id="footAddress" hidden></p>
+</div></footer>
+<script src="../assets/owner.js"></script>
+</body>
+</html>

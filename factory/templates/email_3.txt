@@ -1,0 +1,14 @@
+Subject: Made for {name}: free to look at, one click to remove
+
+Hello,
+
+This is {who}. The map listing for {name} in {locality} shows no website, so I built a preview with a quote calculator. Nobody asked me to.
+
+{preview_url}
+
+Free to look at. Example prices only: I do not know yours. {price} a month if you keep it.
+
+One click removes it, and I will never contact you again:
+{remove_url}
+
+Advertisement. {brand}, {postal_address}. Replies: {contact_email}

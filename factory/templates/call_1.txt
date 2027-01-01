@@ -1,0 +1,11 @@
+[Ring by hand, 9am to 5pm their time. No autodialler, no recorded message, no text. About 30 seconds.]
+
+Hello, is that {name}? This is {who}. This is a sales call, so stop me any time.
+
+You have no website listed, so without being asked I built a free preview with a quote calculator. The prices on it are examples. It is free to look at, and {price} a month only if you keep it. There is a remove link on it: one click, and I never contact you again.
+
+Can I email you the link?
+
+[Yes: take the email address and send the link with an email template. Text it only if they ask you to.]
+[No, or "do not call": say "No problem. I will take the page down and never contact you again. Thank you." Then press "They said no" on this row.]
+[The link, if they want it read out: {preview_url}]

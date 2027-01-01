@@ -1,0 +1,131 @@
+[
+ {
+  "id": "00000000-0000-4000-8000-000000000002",
+  "path": "us/la/shreveport/sample-junk-removal",
+  "claimed": false,
+  "claimUrl": "/claim/?id=00000000-0000-4000-8000-000000000002",
+  "removeUrl": "/remove/?id=00000000-0000-4000-8000-000000000002",
+  "name": "Sample Junk Removal",
+  "town": "Shreveport",
+  "country": "US",
+  "trade": "clear",
+  "theme": "orange",
+  "phoneDisplay": "(318) 555-0155",
+  "phoneDial": "+13185550155",
+  "phoneKind": "unknown",
+  "whatsapp": "",
+  "areas": [
+   "Shreveport",
+   "Bossier City",
+   "Haughton",
+   "Blanchard",
+   "Greenwood"
+  ],
+  "currency": "$",
+  "minimumCharge": 75,
+  "headline": [
+   "Junk gone.",
+   "Price up front."
+  ],
+  "lede": "Junk removal and clear-outs in Shreveport. Build your price below, then text or call to book.",
+  "items": [
+   {
+    "label": "Single item",
+    "hint": "Chair, mattress, small appliance",
+    "price": 40,
+    "mins": 10,
+    "material": 8,
+    "load": 0.05
+   },
+   {
+    "label": "Sofa or large item",
+    "hint": "Sofa, wardrobe, fridge",
+    "price": 70,
+    "mins": 15,
+    "material": 15,
+    "load": 0.12
+   },
+   {
+    "label": "Half truck load",
+    "hint": "A small room or shed",
+    "price": 220,
+    "mins": 45,
+    "material": 50,
+    "load": 0.5
+   },
+   {
+    "label": "Full truck load",
+    "hint": "A garage or an apartment",
+    "price": 390,
+    "mins": 80,
+    "material": 95,
+    "load": 1
+   }
+  ]
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000003",
+  "path": "uk/hull/test-garden-services",
+  "claimed": true,
+  "name": "Test Garden Services",
+  "town": "Hull",
+  "country": "UK",
+  "trade": "lawn",
+  "theme": "green",
+  "phoneDisplay": "07700 900123",
+  "phoneDial": "+447700900123",
+  "phoneKind": "mobile",
+  "whatsapp": "447700900123",
+  "areas": [
+   "Hull",
+   "Hessle",
+   "Cottingham",
+   "Anlaby",
+   "Willerby"
+  ],
+  "currency": "\u00a3",
+  "minimumCharge": 30,
+  "headline": [
+   "Lawns cut.",
+   "Hedges & borders too."
+  ],
+  "lede": "Garden maintenance in Hull and the villages. See your price, then book by WhatsApp.",
+  "hours": "Mon to Fri, 8am to 5pm",
+  "email": "",
+  "overrides": {
+   "items": [
+    {
+     "price": 28
+    }
+   ],
+   "minimumCharge": 35,
+   "hours": "Mon to Sat, 8am to 6pm"
+  },
+  "items": [
+   {
+    "label": "Small lawn",
+    "hint": "Up to 50 m\u00b2",
+    "price": 25,
+    "mins": 30,
+    "material": 2,
+    "load": 0.1
+   },
+   {
+    "label": "Large lawn",
+    "hint": "Up to 200 m\u00b2",
+    "price": 45,
+    "mins": 60,
+    "material": 4,
+    "load": 0.3
+   },
+   {
+    "label": "Hedge trim <per side>",
+    "hint": "Up to 10 m",
+    "price": 35.5,
+    "mins": 45,
+    "material": 3,
+    "load": 0.2
+   }
+  ]
+ }
+]

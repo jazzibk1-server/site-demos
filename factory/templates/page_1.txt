@@ -1,0 +1,3 @@
+{who} here. Unasked, I built {name} a preview website with a quote calculator: {preview_url}
+Free to look at. Prices are examples. {price} a month to keep.
+One click removes it and I never message you again: {remove_url}

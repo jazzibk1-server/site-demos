@@ -1,0 +1,10 @@
+# factory working data: real business rows, never committed
+factory/data/
+factory/out/
+dist/
+__pycache__/
+*.pyc
+node_modules/
+# state holds owner emails and phone numbers: keep it in a private place (see FACTORY.md)
+factory/state/*
+!factory/state/.gitkeep
