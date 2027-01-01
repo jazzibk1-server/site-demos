@@ -21,7 +21,7 @@ Fill these into `factory/config.json`. Everything runs while they are empty, but
 | `contact_email` | Your own reply address. Use one you read daily | Email rows are blocked |
 | `postal_address` | A real postal address where you receive mail (US law requires it in every email) | Email rows are blocked |
 | `sender_name` | Your own name, so each message says who is writing | Messages are signed with the brand only |
-| `checkout_url` | Publish the $19 a month membership on Gumroad and paste its link | The claim page says the plan opens soon |
+| `checkout_url` | Set: the published $19 a month membership on Gumroad | If emptied, the claim page says the plan opens soon |
 | `request_endpoint` | Optional: a free form endpoint for claim, edit and remove requests | Requests fall back to email |
 | `uk_page_messages` | Leave `false` unless you accept the risk described under Outreach rules | No UK page messages |
 

@@ -1,14 +1,14 @@
 {
- "base_url": "https://jazzibk1-server.github.io/site-demos",
- "brand": "FairQuote Sites",
- "price_month_usd": 19,
- "checkout_url": "",
- "contact_email": "",
- "postal_address": "",
- "request_endpoint": "",
- "whatsapp": "",
- "sender_name": "",
- "uk_page_messages": false,
- "removal_days": 7,
- "update_days": 7
+  "base_url": "https://jazzibk1-server.github.io/site-demos",
+  "brand": "FairQuote Sites",
+  "price_month_usd": 19,
+  "checkout_url": "https://3685462461196.gumroad.com/l/kvxhu",
+  "contact_email": "",
+  "postal_address": "",
+  "request_endpoint": "",
+  "whatsapp": "",
+  "sender_name": "",
+  "uk_page_messages": false,
+  "removal_days": 7,
+  "update_days": 7
 }
