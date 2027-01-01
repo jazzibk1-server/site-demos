@@ -2,7 +2,7 @@ Subject: {name}: a quote page you can keep or delete
 
 Hello,
 
-This is {who}. Without being asked, I made {name} a one-page website. A {locality} customer picks a job, sees a price, then calls you. It prices {detail}.
+This is {who}. Without being asked, I made {name} a one-page website. A customer in {locality} picks a job, sees a price, then calls you. It prices {detail}.
 
 {preview_url}
 
