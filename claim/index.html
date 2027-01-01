@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim your site | FairQuote Sites</title>
+<link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/owner.css">
+</head>
+<body data-page="claim">
+<header class="bar"><div class="wrap bar-in">
+  <span class="mark" data-brand>FairQuote Sites</span>
+  <span class="bar-note">Quote websites for local trades</span>
+</div></header>
+
+<noscript><div class="wrap page"><p class="card">This page needs JavaScript to find your business. If you would rather just have the preview taken down, reply to the message we sent you with the word REMOVE and it will be.</p></div></noscript>
+
+<p class="wrap state" id="loading">Finding your page…</p>
+
+<main class="wrap page" id="missing" hidden>
+  <div class="card">
+    <h1 class="h-small">We can't show this page</h1>
+    <p id="missingWhy"></p>
+    <p id="missingHelp" hidden>If a page about your business is still showing and you want it gone, email <a href="#"></a> and we will remove it.</p>
+    <button type="button" class="btn line" id="retry" hidden>Try again</button>
+  </div>
+</main>
+
+<div id="found" hidden>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">A preview website we made for</p>
+      <h1 data-name></h1>
+      <p class="where" data-where></p>
+      <a class="btn signal" data-link="preview" id="viewPreview" href="#">See the preview</a>
+    </div>
+  </section>
+  <div class="tape" aria-hidden="true"></div>
+
+  <main class="wrap page">
+    <p class="card note" id="removedNote" hidden>You asked us to remove this page<span id="removedWhen"></span>. It comes down at our next update and we will not contact you again.</p>
+
+    <section class="card plain" aria-labelledby="whoTitle">
+      <h2 id="whoTitle">Who made this, and why?</h2>
+      <p>We are <b data-brand>FairQuote Sites</b>. We build simple websites with an instant price calculator for small service businesses that don't have a website.</p>
+      <p><b>You did not ask for this.</b> We made the preview from your public business listing (name, town and phone number) to show you what your site could look like. It is not live: search engines are told to ignore it, and it says at the top that the prices are examples.</p>
+      <p>You owe us nothing. If you don't want it, one click removes it. No questions, no account.</p>
+      <p><a class="link-strong" data-link="remove" id="removeLink" href="#">Remove this page</a></p>
+    </section>
+
+    <section class="split">
+      <div class="gets" aria-labelledby="getsTitle">
+        <h2 id="getsTitle">What claiming gives you</h2>
+        <ul class="ticks">
+          <li><b>Your own prices.</b> The calculator uses your numbers, not our examples.</li>
+          <li><b>Your name on it.</b> The "preview" strip at the top comes off.</li>
+          <li><b>Found on Google.</b> Previews are hidden from search. A claimed site is not, so customers can find it.</li>
+          <li><b>Quotes sent to your phone.</b> A customer builds their price and sends it to you as a message, ready to book.</li>
+        </ul>
+      </div>
+
+      <aside class="ticket" aria-labelledby="planTitle">
+        <h2 id="planTitle" class="h-small">The plan</h2>
+        <p class="big"><span data-price>$19</span> <small>a month</small></p>
+        <p class="fine">Cancel any time.</p>
+
+        <div id="planOpen" hidden>
+          <a class="btn" id="checkout" href="#">Claim this site</a>
+          <p class="fine">You pay on <span id="checkoutHost">our checkout page</span>. We match your payment to this page and switch it on at our next update, within <span data-update-days>7 days</span>.</p>
+        </div>
+
+        <div id="planClosed" hidden>
+          <p class="soon"><b>The plan is not open yet.</b> You can't pay for it today.</p>
+          <div id="notifyYes" hidden>
+            <a class="btn" id="notify" href="#">Tell me when it opens</a>
+            <p class="fine">Opens an email to us, already written. We reply once, when the plan opens.</p>
+          </div>
+          <p class="fine" id="notifyNo" hidden>We don't have a way to take your details yet either, so there is nothing to sign up to. You can still set your prices below and see how your page would look.</p>
+        </div>
+
+        <p class="fine" id="planRemoved" hidden>This page is being removed, so it can't be claimed.</p>
+
+        <a class="btn line" data-link="edit" id="editFirst" href="#">Set my prices first</a>
+        <p class="fine">Free. See your page with your own prices before you decide anything.</p>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<footer><div class="wrap">
+  <p>Made by <span data-brand>FairQuote Sites</span>. The business shown did not ask for this preview and has no connection with us unless it claims the site.</p>
+  <p id="footContact" hidden></p>
+  <p id="footAddress" hidden></p>
+</div></footer>
+<script src="../assets/owner.js"></script>
+</body>
+</html>
