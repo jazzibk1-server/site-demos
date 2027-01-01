@@ -47,15 +47,27 @@ python3 factory/outreach.py ...         # 6 outreach: today's queue -> factory/o
 
 (Stage 3 is `factory/presets.py`, a module the build imports: trade presets and example prices.)
 
-**1 pull.** _Details to be filled in by the coordinator._
+**1 pull.** Reads every US and GB place in 33 home-service categories from the two newest Overture Maps
+releases (free, open data) into `factory/data/`. About 4 minutes. Needs `pyarrow` and `duckdb`.
 
-**2 verify.** _Details to be filled in by the coordinator (checks, thresholds, grades)._
+**2 verify.** Applies the checks in `factory/CONTRACT.md` and writes `factory/out/leads.jsonl` (grade A: no soft
+check failed; grade B: exactly one), `rejects.jsonl` and `stats.json`. About 90 seconds. The thresholds and the
+reasons for them are in the docstring of `factory/verify.py`. Two extra inputs tighten the no-website check:
+`python3 factory/domain_check.py` (looks up web addresses made from each business name; needs the host
+`dns.google` to be reachable) and `<state>/webcheck.jsonl` (results of looking leads up on the web by hand or by
+an automated session). See "What the web check found" below.
 
-**3 presets.** _Details to be filled in by the coordinator._
+**3 presets.** 19 trade families, each in a US and a UK version, with example prices marked as examples.
+US examples come from the FairQuote kits where that trade exists. UK examples are round numbers and unchecked.
 
-**4 build.** _Details to be filled in by the coordinator._
+**4 build.** Writes one small page per lead into `dist/` (about 3 KB each), plus the shared files, the claim,
+edit and remove pages, `dist/config.json` and `dist/lookup/`. All leads build in under 10 seconds. `dist/` mirrors
+each run, so a suppressed or filtered business loses its page at the next build.
 
-**5 owner flow.** _Details to be filled in by the coordinator (how requests arrive and are applied)._
+**5 owner flow.** Owners act on `claim/`, `edit/` and `remove/`. A request reaches you by `request_endpoint` if
+set, else a prefilled email, else a code the owner sends back. `apply_requests.py` applies them to the state
+folder: removal always wins; an edit goes live only for an active claim from the claiming email, others wait
+in `pending/` until `--approve ID`; a cancelled subscription returns the site to preview.
 
 **6 outreach.**
 
@@ -83,6 +95,14 @@ python3 factory/outreach.py mark contacted-2027-01-04-US.json
 - UK calls stay off unless `factory/state/uk_screened.txt` lists the number with the date you had it
   screened against TPS and CTPS (`+44... 2027-01-02`, one per line). A screening counts for 28 days.
 
+## Where the state lives
+
+The state folder holds owner emails, phone numbers on the never-contact list and the contact log. This
+repository is public, so `factory/state/` is gitignored. Keep the real state in a private place, for example
+a `sites-state/` folder in the private `fairquote-kits` repository, and point every command at it with
+`export FQ_STATE_DIR=/path/to/sites-state` (or `--state`). Removal requests are promised within
+`removal_days` (7 in `factory/config.json`): run the routine at least that often.
+
 ## Weekly routine (for an automated session)
 
 Follow these steps in order. Change nothing outside this repository, spend nothing, contact nobody.
@@ -94,9 +114,12 @@ Follow these steps in order. Change nothing outside this repository, spend nothi
 3. **Refresh and rebuild.** Run pull (when a new Overture release exists), verify and build. Run the tests:
    `python3 -m pytest tests/` and `python3 build.py`. If anything fails, fix it or revert.
 4. **Publish.** Copy `dist/` to the host the owner chose. Check that a removed business's page is gone.
-5. **Make the queue.** Run `factory/outreach.py` for today and give the owner the HTML files directly.
+5. **Web-check, then make the queue.** Look up the next leads due for contact on the web (name and town, then
+   the phone number in quotes). Append one line per lead to `<state>/webcheck.jsonl` and run verify and build
+   again, so a business that turns out to have its own site, or to be closed, is dropped before anyone is
+   contacted. Then run `factory/outreach.py` for today and give the owner the HTML files directly.
    They contain real businesses, so they are never committed.
-6. **Record.** Commit code and `factory/state/` changes with a message saying what changed and why, and push.
+6. **Record.** Commit code changes here. Commit the state folder in its private home (see below), never here.
 7. **Report.** Finish with the numbers: leads verified, sites built, removals, claims, edits applied, rows
    ready per channel and country, rows blocked and why, and anything only the owner can do.
 
@@ -140,4 +163,30 @@ Follow these steps in order. Change nothing outside this repository, spend nothi
 - Post rows carry no delivery address: the lead record has none (a sole trader's address is a home). The
   owner takes it from the public listing if they choose to post.
 - The US phone-only call list assumes the listed number is a business line. Hang up politely if it is not.
-- _Measured numbers: to be added by the coordinator._
+- UK reach is small: UK law rules out cold email and texts to sole traders, so nearly every UK lead is
+  post only unless the owner turns on page messages or pays for call screening.
+
+## What the first run measured (1 January 2027)
+
+| Step | US | UK |
+|---|---|---|
+| Listings read (33 categories, newest release) | 348,298 | 115,885 |
+| No website on the listing | 112,426 | 55,258 |
+| Passed every check (grade A or B) | 36,683 | 19,578 |
+
+- Run time: pull about 4 minutes, verify about 90 seconds, build 56,261 sites in about 16 seconds.
+- Reach among passed leads: US 12,500 by email, 7,200 by page message, 17,000 by phone only.
+  UK 36 by email, the rest post only.
+
+### What the web check found
+
+Independent checkers looked up 100 randomly chosen passed leads on the web (35 US grade A, 20 US grade B,
+20 UK grade A, 25 UK grade B). Search results only: pages could not be opened from the checking session.
+
+- 64 could be traced. 47 of those had no website of their own, 13 had one the map data missed, 4 were unclear.
+- 2 were not a business of that kind. 34 left no trace on the web at all, so nothing is known about them.
+- Missed websites were more common in the US (10 of 36 traced) than the UK (3 of 28). Grade A was no
+  better than grade B on this point: the grades measure "real and listed", not "has no website".
+- 8 of the 15 websites found sit on an address made from the business name. `factory/domain_check.py`
+  looks those up for every candidate. It has not run yet because the lookup host was not reachable.
+- So treat a lead as unproven until it is web-checked. The weekly routine checks each lead before contact.
