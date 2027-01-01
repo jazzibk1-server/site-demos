@@ -90,3 +90,6 @@ with `?id=<id>`), `phoneKind`, and no `rating`/`reviews`/`mapsUrl` unless real o
 - `window.BIZ = {...};` in each page is strict JSON so the edit page can read it.
 - A site is claimed only when `claimed.json[id].status == "active"`; overrides apply only to active claimed sites.
 - The remove page sets `localStorage["fq:removed:<id>"]`; the preview strip then shows "Removal requested".
+- Soft check `name_ok` (the name carries a trade word) makes 11 checks. `family` comes from the lead record, since
+  names can re-route a listing to another family. Leads carry `web_checked` and `web_confirmed` when a web-check row exists.
+- `factory/data/domain_hits.jsonl` (from `factory/domain_check.py`) fails `no_website` with reason `guessed_domain_resolves`.

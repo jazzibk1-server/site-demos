@@ -172,21 +172,28 @@ Follow these steps in order. Change nothing outside this repository, spend nothi
 |---|---|---|
 | Listings read (33 categories, newest release) | 348,298 | 115,885 |
 | No website on the listing | 112,426 | 55,258 |
-| Passed every check (grade A or B) | 36,683 | 19,578 |
+| Passed every check (grade A or B) | 28,332 | 15,912 |
 
-- Run time: pull about 4 minutes, verify about 90 seconds, build 56,261 sites in about 16 seconds.
-- Reach among passed leads: US 12,500 by email, 7,200 by page message, 17,000 by phone only.
-  UK 36 by email, the rest post only.
+- Run time: pull about 4 minutes, address lookup about 17 minutes (370,000 lookups, cached afterwards),
+  verify about 90 seconds, build 44,244 sites in about 15 seconds.
+- Reach among passed leads: US 9,800 by email, 5,900 by page message, 12,600 by phone only.
+  UK 26 by email, the rest post only.
 
-### What the web check found
+### What the web checks found
 
-Independent checkers looked up 100 randomly chosen passed leads on the web (35 US grade A, 20 US grade B,
-20 UK grade A, 25 UK grade B). Search results only: pages could not be opened from the checking session.
+Independent checkers looked leads up on the web (name and town, then the phone number). Search results
+only: pages could not be opened from the checking sessions.
 
-- 64 could be traced. 47 of those had no website of their own, 13 had one the map data missed, 4 were unclear.
-- 2 were not a business of that kind. 34 left no trace on the web at all, so nothing is known about them.
-- Missed websites were more common in the US (10 of 36 traced) than the UK (3 of 28). Grade A was no
-  better than grade B on this point: the grades measure "real and listed", not "has no website".
-- 8 of the 15 websites found sit on an address made from the business name. `factory/domain_check.py`
-  looks those up for every candidate. It has not run yet because the lookup host was not reachable.
-- So treat a lead as unproven until it is web-checked. The weekly routine checks each lead before contact.
+- **First check, 100 random passed leads.** 64 could be traced. 47 of those had no website of their own,
+  13 had one the map data missed, 4 were unclear. 2 were not a business of that kind. 34 left no trace.
+  Missed websites were more common in the US (10 of 36 traced) than the UK (3 of 28), and grade A was no
+  better than grade B on this point.
+- **The fix.** 8 of the 15 websites found sat on an address made from the business name.
+  `factory/domain_check.py` looks such addresses up for every candidate. It found one for 19,423 of
+  85,193 candidates, and verify drops those. On the first sample it caught 10 of the 15 websites and
+  also dropped 6 of 47 leads that truly had none: a real lead lost is the cheaper mistake.
+- **Second check, a fresh 60 from the tightened list.** 19 could be traced and none had a website of
+  its own. 1 was the wrong trade. 41 left no trace on the web, so nothing is known about them.
+- So the known error is now small among leads that can be traced, and most leads cannot be traced at
+  all. Whether those are quiet sole traders or dead listings only contact will show. The weekly routine
+  web-checks each lead before contact, and `<state>/webcheck.jsonl` keeps every result.
