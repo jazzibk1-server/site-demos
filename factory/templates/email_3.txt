@@ -2,7 +2,7 @@ Subject: Made for {name}: free to look at, one click to remove
 
 Hello,
 
-This is {who}. The map listing for {name} in {locality} shows no website, so I built a preview with a quote calculator. Nobody asked me to.
+This is {who}. The map listing for {name} in {locality} shows no website, so I built a preview. Nobody asked me to. Its quote calculator prices {detail}.
 
 {preview_url}
 

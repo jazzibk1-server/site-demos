@@ -1,3 +1,4 @@
-Hello from {who}. Without being asked, I made {name} a quote calculator website: {preview_url}
+Hello from {who}. Without being asked, I made {name} a website with a quote calculator: {preview_url}
+It prices {detail}.
 Looking is free. Prices are examples. {price} a month to keep.
 One click deletes it and you never hear from me again: {remove_url}

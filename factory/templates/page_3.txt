@@ -1,3 +1,4 @@
-This is {who}. I built {name} a free preview site with a quote calculator. Nobody asked me to. {preview_url}
+This is {who}. I built {name} a free preview site. Nobody asked me to. {preview_url}
+Its calculator prices {detail} in {locality}.
 Example prices only. {price} a month to keep.
 One click removes it and I never contact you again: {remove_url}

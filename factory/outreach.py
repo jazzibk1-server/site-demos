@@ -306,6 +306,46 @@ def email_cap_for(date, cap, start):
     return min(cap, WARMUP[days // 7]) if days // 7 < len(WARMUP) else cap
 
 
+# What each trade's calculator prices, in words an owner would use. Kept in step with the items in presets.py.
+DETAIL = {
+    "lawn": "mowing for small, medium and large lawns, plus edging",
+    "tree": "tree trimming by size and small tree removal",
+    "clean": "home cleans by number of bedrooms, plus a deep clean add-on",
+    "carpet": "carpet cleaning by the room, plus stairs, hallways and sofas",
+    "windows": "window cleaning by the window, inside and out, plus screens",
+    "wash": "driveways, patios, decks and house siding",
+    "gutter": "gutter cleaning for one-story and two-story homes, plus downspout unclogs",
+    "clear": "pickups from a single item up to a half truck load",
+    "detail": "a wash and wax, an interior detail and a full detail",
+    "handyman": "handyman time, half days and full days, plus jobs like a TV wall mount",
+    "move": "moves from a single item up to a full truck",
+    "dogwalk": "30 and 60 minute walks, extra dogs and drop-in visits",
+    "pool": "weekly service, one-time cleans and green pool recovery",
+    "chimney": "chimney sweeps, safety inspections and dryer vent cleaning",
+    "pest": "one-time treatments, quarterly visits and wasp nest removal",
+    "snow": "driveways by size, walkways and steps, and salt",
+    "petwaste": "weekly visits for one or two dogs and every-other-week visits",
+    "lights": "roofline lights by story, pathway lights and tree wraps",
+    "paint": "bedrooms, living rooms, ceilings and trim",
+}
+
+
+def detail_for(lead):
+    """The jobs this lead's calculator prices. US leads get the written phrase; others read the preset itself."""
+    fam = lead.get("family") or ""
+    if lead.get("country") == "US" and fam in DETAIL:
+        return DETAIL[fam]
+    try:
+        from presets import PRESETS
+        names = [clean(i.get("name"), 40).lower() for i in PRESETS[(fam, lead.get("country"))]["items"][:3]]
+        names = [n for n in names if n]
+        if len(names) >= 2:
+            return ", ".join(names[:-1]) + " and " + names[-1]
+    except Exception:
+        pass
+    return "the jobs you do most"
+
+
 def render(template, lead, cfg):
     """(template name, subject, body) filled in for one lead."""
     name, subject, body = template
@@ -318,6 +358,7 @@ def render(template, lead, cfg):
         "remove_url": f"{base}/remove/?id={quote(str(lead['id']), safe='')}" if base else "[remove link: set base_url]",
         "price": ("US$" if lead.get("country") == "UK" else "$") + cfg["price"],
         "who": who,
+        "detail": detail_for(lead),
         "brand": cfg["brand"],
         "contact_email": cfg["contact_email"] or "[your reply email]",
         "postal_address": cfg["postal_address"] or "[your postal address]",

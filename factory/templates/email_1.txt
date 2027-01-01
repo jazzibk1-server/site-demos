@@ -2,11 +2,11 @@ Subject: A preview website I built for {name}
 
 Hello,
 
-This is {who}. You did not ask for this: I saw {name} listed in {locality} without a website, so I built one, with an instant quote calculator.
+This is {who}. You did not ask for this: I saw {name} listed in {locality} without a website, so I built one. Its calculator prices {detail}.
 
 {preview_url}
 
-Looking is free. The prices shown are examples, not yours. Keeping it costs {price} a month, with your own prices.
+Looking is free. The prices are examples, not yours. Keeping it costs {price} a month, with your own prices.
 
 One click removes it, and I will never contact you again:
 {remove_url}

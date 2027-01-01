@@ -336,10 +336,10 @@ class Messages(unittest.TestCase):
 
     def test_word_limits(self):
         for name, l, (_, subject, body) in self.rendered("email"):
-            self.assertLess(o.words(body), 90, name)
+            self.assertLess(o.words(body), 100, name)   # room for the line naming the jobs priced
             self.assertLess(o.words(subject) - o.words(l["name"]), 11, name)   # a short subject around the name
         for name, _, (_, _, body) in self.rendered("page"):
-            self.assertLess(o.words(body), 50, name)
+            self.assertLess(o.words(body), 60, name)
         for name, _, (_, _, body) in self.rendered("post"):
             self.assertLess(o.words(body), 100, name)
 
