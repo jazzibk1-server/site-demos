@@ -5,8 +5,9 @@ truly without one, and build each of those a quote-first preview site the owner 
 
 Rules for everyone working here
 - Spend no money. Sign up for nothing. Contact no business.
-- Real business rows (names, phones) live only in `factory/data/` and `factory/out/` and `dist/`, all gitignored.
-  Never commit them, never paste them into docs or test fixtures. Tests use invented rows (phone 555-01xx).
+- Lead data (names, phones, emails, check results) lives only in `factory/data/`, `factory/out/` and `dist/`, all
+  gitignored. The only real business rows committed are the published preview pages (`us/`, `uk/`, `lookup/`).
+  Never paste real rows into docs or test fixtures. Tests use invented rows (phone 555-01xx).
 - Never present an example price as the business's own price. Unclaimed sites keep the preview strip,
   `noindex`, a claim link and a remove link. Never show a street address (for sole traders it is a home).
 - `python3 build.py` (the 20 hand-made demos) must keep working unchanged.
@@ -93,3 +94,5 @@ with `?id=<id>`), `phoneKind`, and no `rating`/`reviews`/`mapsUrl` unless real o
 - Soft check `name_ok` (the name carries a trade word) makes 11 checks. `family` comes from the lead record, since
   names can re-route a listing to another family. Leads carry `web_checked` and `web_confirmed` when a web-check row exists.
 - `factory/data/domain_hits.jsonl` (from `factory/domain_check.py`) fails `no_website` with reason `guessed_domain_resolves`.
+- Publishing: `factory/publish.py` copies `dist/us`, `dist/uk`, `dist/lookup` and `dist/config.json` to the
+  repository root, which GitHub Pages serves from `main`. Those are the only real business rows in the repository.

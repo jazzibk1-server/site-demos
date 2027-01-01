@@ -27,8 +27,9 @@ Fill these into `factory/config.json`. Everything runs while they are empty, but
 
 Also decide:
 
-1. **Where to host.** GitHub Pages, from the `gh-pages` branch (Settings, Pages, Branch: `gh-pages`, folder
-   `/ (root)`). The built pages carry real business names, so they never go on `main`.
+1. **Where to host.** GitHub Pages serves the `main` branch of this repository. The built preview pages
+   (`us/`, `uk/`, `lookup/`) are committed there so they are live. The empty `.nojekyll` file at the root tells
+   GitHub to serve the files as they are.
 2. **Your inbox.** Set up SPF, DKIM and DMARC on the sending domain. A new inbox starts at 10 emails a day
    and reaches about 30 a day after three to four weeks. Pass `--email-start <first sending day>` and the
    queue follows that ramp. Stop and rethink if spam complaints pass 0.3%.
@@ -113,12 +114,10 @@ Follow these steps in order. Change nothing outside this repository, spend nothi
 2. **Claims and edits.** Apply claims and owner edits. A claimed site loses the preview strip and `noindex`.
 3. **Refresh and rebuild.** Run pull (when a new Overture release exists), verify and build. Run the tests:
    `python3 -m pytest tests/` and `python3 build.py`. If anything fails, fix it or revert.
-4. **Publish.** The live site is the `gh-pages` branch of this repository, served by GitHub Pages at
-   `https://jazzibk1-server.github.io/site-demos/`. Replace it whole on every run, as one fresh commit with no
-   history, so a removed business leaves no trace: copy `dist/` (without `index.json`) and the 20 demo folders
-   into an empty folder, add an empty `.nojekyll` file and the small root `index.html`, then
-   `git init -b gh-pages`, commit, and `git push --force origin gh-pages`. Check that a removed business's page
-   is gone.
+4. **Publish.** The live site is the `main` branch of this repository, served by GitHub Pages at
+   `https://jazzibk1-server.github.io/site-demos/` (the owner chose this on 1 January 2027). Run
+   `python3 factory/publish.py`: it replaces `us/`, `uk/`, `lookup/` and `config.json` at the repository root
+   with the fresh build. Commit those and push `main`. Check that a removed business's page is gone.
 5. **Web-check, then make the queue.** Look up the next leads due for contact on the web (name and town, then
    the phone number in quotes). Append one line per lead to `<state>/webcheck.jsonl` and run verify and build
    again, so a business that turns out to have its own site, or to be closed, is dropped before anyone is
@@ -155,8 +154,9 @@ Follow these steps in order. Change nothing outside this repository, spend nothi
 
 1. **Spend nothing.** No paid service, no sign-up that needs a card. Post and paid calls are the owner's call.
 2. **Contact nobody automatically.** The factory prepares. Only the owner sends.
-3. **Never commit real business rows.** Names and phones live only in `factory/data/`, `factory/out/` and
-   `dist/`, all gitignored. Tests, fixtures and docs use invented businesses with 555-01xx numbers.
+3. **Commit only the published pages.** The preview pages in `us/`, `uk/` and `lookup/` are public by
+   design. The leads, rejects and web-check results (`factory/data/`, `factory/out/`, `dist/`) and the state
+   folder are never committed. Tests, fixtures and docs use invented businesses with 555-01xx numbers.
 4. **Removal wins.** A remove request or a refusal takes the page down at the next build and puts the
    business in `suppress.txt` for good. Nothing re-adds it.
 5. **Never present example prices as the business's own.** Unclaimed sites keep the preview strip,
