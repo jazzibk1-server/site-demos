@@ -98,6 +98,20 @@ python3 factory/outreach.py mark contacted-2027-01-04-US.json
 - UK calls stay off unless `factory/state/uk_screened.txt` lists the number with the date you had it
   screened against TPS and CTPS (`+44... 2027-01-02`, one per line). A screening counts for 28 days.
 
+## Emails with a picture
+
+For an email batch, after the queue is written:
+
+1. `node factory/make_posters.js batch.json` draws one poster per business (its own preview on a phone) into
+   `posters/<id>.jpg`. `batch.json` is a list of `{id, name, path}`. Commit and push `posters/` so they are live.
+2. `python3 factory/email_html.py QUEUE.csv --out emails.json --config <private config> --hold <state>/email_hold.txt`
+   writes each email as HTML with its poster under the preview link. The words are the same as the plain text.
+3. Read every email before it is sent. Hold back any whose trade or email address does not fit the business by
+   adding its id to `email_hold.txt`. Then record what was sent with `outreach.py mark`.
+
+Keep to the warm-up: 10 emails a day in the first week, 15 in the second, 20 in the third. Before each batch,
+check the inbox for replies, removal requests and bounces, and Gumroad for new members.
+
 ## Where the state lives
 
 The state folder holds owner emails, phone numbers on the never-contact list and the contact log. This
